@@ -6,23 +6,21 @@
 <link rel="icon" href="/assets/favicon-32.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/pago.css"></head><body>
-<div class="topbar"><div class="in"><a href="/"><img src="/assets/kelatos-logo.webp" width="231" height="61" alt="Kelatos Informática"></a><a class="tel" href="tel:+34918294660"><span class="x">Atención 24 h · </span>+34 918 29 46 60</a></div></div>
-<main class="page">
-<div class="crumbs"><a href="/">Inicio</a> › Recogida a domicilio</div>
-<div class="grid">
-<section class="card"><div class="hero"><span class="badge">Servicio técnico · Madrid</span><h1>Recogida a domicilio</h1><p>Nos llevamos tu ordenador, lo revisamos y te damos presupuesto sin compromiso.</p></div>
-<div class="cuerpo">
-<div class="precio"><b><span id="precio" style="font-size:inherit;color:inherit">…</span> €</b><span>IVA incluido</span></div>
+<div class="split">
+<section class="izq"><div class="in">
+<a class="volver" href="/">← Volver a Kelatos</a>
+<a class="logo" href="/"><img src="/assets/kelatos-logo.webp" width="231" height="61" alt="Kelatos Informática"></a>
+<p class="etq">Recogida a domicilio</p>
+<p class="precio"><span id="precio">…</span> €<small>IVA incluido</small></p>
+<p class="desc">Recogida y entrega en domicilio, oficina o sucursal de Correos. Revisamos tu ordenador en nuestro taller de Madrid y te damos presupuesto sin compromiso.</p>
 <ul class="lista">
-<li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Recogida y entrega en domicilio, oficina o sucursal de Correos</span></li>
-<li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Eliges la franja horaria que mejor te venga</span></li>
-<li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Equipo transportado con protección</span></li>
-<li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Diagnóstico gratuito y presupuesto antes de reparar</span></li></ul>
-<div class="aviso"><span><strong>Servicio solo para la Península.</strong> Cancelación y devoluciones según nuestras <a href="/condiciones-compra-devoluciones" style="text-decoration:underline">condiciones</a>.</span></div>
-<div class="seguro"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Pago seguro con tarjeta o Bizum a través de CaixaBank (Redsys). Kelatos no guarda los datos de tu tarjeta.</span></div>
+<li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Eliges la franja horaria que mejor te venga</span></li>
+<li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Equipo transportado con protección</span></li>
+<li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Diagnóstico gratuito antes de reparar</span></li></ul>
+<p class="nota"><b>Servicio solo para la Península.</b> Cancelación y devoluciones según nuestras <a href="/condiciones-compra-devoluciones" style="text-decoration:underline">condiciones</a>.</p>
 </div></section>
-<form class="card" id="f" novalidate>
-<h2 class="titulo-form">Tus datos de recogida</h2><p class="sub">Rellena el formulario y elige cómo pagar.</p>
+<section class="der"><form class="in" id="f" novalidate>
+<h2>Datos de recogida</h2>
 <div class="campo"><label for="nombre">Nombre y apellidos</label><input type="text" id="nombre" name="nombre" autocomplete="name" required maxlength="120"><div class="ayuda">Escribe tu nombre y apellidos.</div></div>
 <div class="fila"><div class="campo"><label for="telefono">Teléfono</label><input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" required maxlength="30"><div class="ayuda">Escribe un teléfono válido.</div></div>
 <div class="campo"><label for="email">Correo electrónico</label><input type="email" id="email" name="email" autocomplete="email" required maxlength="160"><div class="ayuda">Escribe un correo válido.</div></div></div>
@@ -31,10 +29,14 @@
 <div class="campo"><label for="observaciones">Observaciones <span class="op">(opcional)</span></label><textarea id="observaciones" name="observaciones" maxlength="200" placeholder="Portero, horario, equipo a recoger…"></textarea></div>
 <input class="oculto" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label class="legal" id="legal"><input type="checkbox" id="acepto"><span>He leído y acepto la <a href="/privacy-policy" target="_blank" rel="noopener">Política de Privacidad</a> y las <a href="/condiciones-compra-devoluciones" target="_blank" rel="noopener">Condiciones de Venta, Cancelación y Devoluciones</a>.</span></label>
-<div class="botones"><button type="button" class="btn tarjeta" id="b-tarjeta"><span class="spin"></span>Pagar con tarjeta</button><button type="button" class="btn bizum" id="b-bizum"><span class="spin"></span>Pagar con Bizum</button></div>
+<button type="button" class="btn tarjeta" id="b-tarjeta"><span class="spin"></span>Pagar con tarjeta</button>
+<div class="o">o</div>
+<button type="button" class="btn bizum" id="b-bizum"><span class="spin"></span>Pagar con Bizum</button>
 <div id="msg" role="alert" aria-live="polite"></div>
-</form></div></main>
-<div class="pie"><span>Kelatos Informática · Madrid</span><a href="/privacy-policy">Privacidad</a><a href="/condiciones-compra-devoluciones">Condiciones</a><a href="/">Volver a la web</a></div>
+<div class="seguro"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Pago seguro con CaixaBank (Redsys). No guardamos los datos de tu tarjeta.</span></div>
+<div class="pie"><a href="/privacy-policy">Privacidad</a><a href="/condiciones-compra-devoluciones">Condiciones</a><a href="tel:+34918294660">918 29 46 60</a></div>
+</form></section>
+</div>
 <script>
 (function(){
 var f=document.getElementById('f'),msg=document.getElementById('msg'),legal=document.getElementById('legal'),acepto=document.getElementById('acepto');
