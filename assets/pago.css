@@ -1,0 +1,52 @@
+/* Páginas de pago: estilo tipo shadcn/ui (tokens, bordes suaves, anillo de foco) sobre la marca Kelatos */
+:root{--background:#fafbfd;--foreground:#0f172a;--card:#fff;--muted:#f1f5f9;--muted-foreground:#64748b;--border:#e2e8f0;--input:#cbd5e1;--primary:#1e2a78;--primary-foreground:#fff;--accent:#2f80ed;--ring:rgba(47,128,237,.35);--destructive:#dc2626;--success:#16a34a;--radius:12px;--font:'Inter',system-ui,Arial,sans-serif;--display:'Sora','Inter',Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--foreground);background:var(--background);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.topbar{background:#fff;border-bottom:1px solid var(--border)}
+.topbar .in{max-width:1080px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.topbar img{height:40px;width:auto;display:block}
+.topbar .tel{font-size:.85rem;font-weight:600;text-decoration:none;color:var(--primary);display:inline-flex;gap:6px;align-items:center}
+.page{max-width:1080px;margin:0 auto;padding:28px 20px 40px}
+.crumbs{font-size:.82rem;color:var(--muted-foreground);margin-bottom:14px}.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--accent)}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -12px rgba(15,23,42,.08)}
+.hero{border-radius:var(--radius) var(--radius) 0 0;background:linear-gradient(135deg,#1e2a78 0%,#2f80ed 100%);color:#fff;padding:26px}
+.hero .badge{display:inline-flex;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:4px 10px;border-radius:999px}
+.hero h1{font-family:var(--display);font-size:1.7rem;line-height:1.2;margin:14px 0 6px}
+.hero p{margin:0;opacity:.9;font-size:.95rem}
+.cuerpo{padding:24px}
+.precio{display:flex;align-items:baseline;gap:8px;margin:0 0 14px}.precio b{font-family:var(--display);font-size:2.4rem;color:var(--primary)}.precio span{color:var(--muted-foreground);font-size:.9rem}
+.lista{list-style:none;margin:16px 0;padding:0;display:grid;gap:10px}
+.lista li{display:flex;gap:10px;align-items:flex-start;font-size:.95rem}
+.lista svg{flex:0 0 20px;margin-top:2px;color:var(--success)}
+.aviso{display:flex;gap:10px;background:var(--muted);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:.84rem;color:var(--muted-foreground)}
+.aviso strong{color:var(--foreground)}
+.seguro{display:flex;gap:8px;align-items:center;font-size:.82rem;color:var(--muted-foreground);margin-top:14px}
+form.card{padding:24px}
+.titulo-form{font-family:var(--display);font-size:1.2rem;margin:0 0 2px}.sub{margin:0 0 16px;color:var(--muted-foreground);font-size:.88rem}
+.campo{margin-bottom:14px}.campo label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px}.campo .op{font-weight:400;color:var(--muted-foreground)}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.fila{grid-template-columns:1fr}}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;height:42px;padding:0 12px;border:1px solid var(--input);border-radius:10px;font:inherit;font-size:.95rem;background:#fff;color:var(--foreground);transition:border-color .15s,box-shadow .15s}
+textarea{height:auto;min-height:72px;padding:10px 12px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
+input.err,select.err{border-color:var(--destructive)}.ayuda{display:none;color:var(--destructive);font-size:.78rem;margin-top:4px}.campo.err .ayuda{display:block}.campo.err input,.campo.err select{border-color:var(--destructive)}
+.legal{display:flex;gap:10px;align-items:flex-start;font-size:.84rem;color:var(--muted-foreground);margin:6px 0 16px;cursor:pointer}
+.legal input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent);flex:0 0 auto}.legal a{color:var(--accent);text-decoration:underline}.legal.error{color:var(--destructive)}
+.botones{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.botones{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;border:0;border-radius:10px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;color:#fff;text-decoration:none;transition:transform .1s,filter .15s}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:translateY(1px)}.btn:disabled{opacity:.6;cursor:wait}
+.btn.tarjeta{background:var(--primary)}.btn.bizum{background:#00a9c0}.btn.sec{background:#fff;color:var(--foreground);border:1px solid var(--input)}.btn.pri{background:var(--accent)}
+.btn .spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:g .7s linear infinite;display:none}.btn.cargando .spin{display:inline-block}@keyframes g{to{transform:rotate(360deg)}}
+#msg{margin-top:12px;min-height:1.3em;color:var(--destructive);font-size:.88rem}
+.oculto{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.pie{max-width:1080px;margin:0 auto;padding:0 20px 36px;font-size:.82rem;color:var(--muted-foreground);display:flex;gap:16px;flex-wrap:wrap}.pie a{color:var(--accent)}
+/* resultado */
+.centro{min-height:calc(100vh - 140px);display:grid;place-items:center;padding:28px 20px}
+.res{max-width:520px;width:100%;padding:34px 28px;text-align:center}
+.icono{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 16px}
+.icono.ok{background:#dcfce7;color:var(--success)}.icono.ko{background:#fee2e2;color:var(--destructive)}
+.res h1{font-family:var(--display);font-size:1.5rem;margin:0 0 8px}.res p{color:var(--muted-foreground);margin:0 0 8px}
+.res .acciones{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}.res .acciones .btn{padding:0 20px}
+.res .contacto{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);font-size:.86rem;color:var(--muted-foreground)}
