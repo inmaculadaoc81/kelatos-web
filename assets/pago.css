@@ -46,3 +46,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .res h1{font-family:var(--display);font-size:1.45rem;font-weight:600;margin:0 0 10px}.res p{color:var(--muted);margin:0 0 6px}
 .res .acciones{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:26px}
 .res .contacto{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+
+h2.sec{font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600;margin:26px 0 14px;padding-top:20px;border-top:1px solid var(--line)}
+.fila.doc{grid-template-columns:130px 1fr}.fila.via{grid-template-columns:150px 1fr}
+input:disabled{background:#f3f4f6;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:480px){.fila.doc,.fila.via{grid-template-columns:1fr}}

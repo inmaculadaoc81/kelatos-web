@@ -24,7 +24,7 @@ module.exports = async (req, res) => {
       `${pagado ? "PAGO CONFIRMADO" : "PAGO DENEGADO"} (código ${p.Ds_Response})\n` +
       `Pedido: ${p.Ds_Order}\nImporte: ${importe} €\nMétodo: ${metodo}\nFecha: ${fecha}\n\n` +
       `Nombre: ${d.n || "-"}\nTeléfono: ${d.t || "-"}\nEmail: ${d.e || "-"}\n` +
-      `Dirección de recogida: ${d.d || "-"}\nFranja horaria: ${d.f || "-"}\nObservaciones: ${d.o || "-"}\n`;
+      `Documento: ${d.x || "-"}\nDirección de recogida: ${d.d || "-"}\nDirección de facturación: ${d.b || "la misma"}\nFranja horaria: ${d.f || "-"}\nObservaciones: ${d.o || "-"}\n`;
     if (pagado) {
       const port = Number(process.env.SMTP_PORT || 465);
       const tr = nodemailer.createTransport({ host: process.env.SMTP_HOST, port, secure: String(process.env.SMTP_SECURE ?? "true") === "true", auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } });

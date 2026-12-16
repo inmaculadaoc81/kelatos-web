@@ -20,11 +20,32 @@
 <p class="nota"><b>Servicio solo para la Península.</b> Cancelación y devoluciones según nuestras <a href="/condiciones-compra-devoluciones" style="text-decoration:underline">condiciones</a>.</p>
 </div></section>
 <section class="der"><form class="in" id="f" novalidate>
-<h2>Datos de recogida</h2>
-<div class="campo"><label for="nombre">Nombre y apellidos</label><input type="text" id="nombre" name="nombre" autocomplete="name" required maxlength="120"><div class="ayuda">Escribe tu nombre y apellidos.</div></div>
-<div class="fila"><div class="campo"><label for="telefono">Teléfono</label><input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" required maxlength="30"><div class="ayuda">Escribe un teléfono válido.</div></div>
+<h2>Tus datos</h2>
+<div class="fila"><div class="campo"><label for="nombre">Nombre</label><input type="text" id="nombre" name="nombre" autocomplete="given-name" required maxlength="60"><div class="ayuda">Escribe tu nombre.</div></div>
+<div class="campo"><label for="apellidos">Apellidos</label><input type="text" id="apellidos" name="apellidos" autocomplete="family-name" required maxlength="80"><div class="ayuda">Escribe tus apellidos.</div></div></div>
+<div class="fila"><div class="campo"><label for="telefono">Teléfono móvil o fijo</label><input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" required maxlength="30"><div class="ayuda">Escribe un teléfono válido.</div></div>
 <div class="campo"><label for="email">Correo electrónico</label><input type="email" id="email" name="email" autocomplete="email" required maxlength="160"><div class="ayuda">Escribe un correo válido.</div></div></div>
-<div class="campo"><label for="direccion">Dirección de recogida</label><input type="text" id="direccion" name="direccion" autocomplete="street-address" placeholder="Calle, número, piso, código postal y ciudad" required maxlength="220"><div class="ayuda">Indica la dirección completa.</div></div>
+<div class="fila doc"><div class="campo"><label for="doctipo">Documento <span class="op">(opcional)</span></label><select id="doctipo" name="doctipo"><option value="">Tipo</option><option>DNI</option><option>NIF</option><option>NIE</option></select></div>
+<div class="campo"><label for="documento">Número <span class="op">(opcional)</span></label><input type="text" id="documento" name="documento" maxlength="20" autocomplete="off"><div class="ayuda">Revisa el número de documento.</div></div></div>
+<h2 class="sec">Dirección de recogida</h2>
+<div class="fila via"><div class="campo"><label for="tipovia">Tipo de vía</label><select id="tipovia" name="tipovia" required><option value="">Elige</option><option>CALLE</option><option>AVENIDA</option><option>PLAZA</option><option>PASEO</option><option>CAMINO</option><option>CARRETERA</option><option>RONDA</option><option>TRAVESIA</option><option>URBANIZACION</option><option>GLORIETA</option><option>PASAJE</option><option>GRAN VIA</option><option>BARRIO</option><option>POLIGONO</option><option>CUESTA</option><option>PARQUE</option><option>COLONIA</option><option>EDIFICIO</option><option>OTRA</option></select><div class="ayuda">Elige el tipo de vía.</div></div>
+<div class="campo"><label for="calle">Calle / Avenida</label><input type="text" id="calle" name="calle" autocomplete="address-line1" required maxlength="120"><div class="ayuda">Escribe la calle y el número.</div></div></div>
+<div class="campo"><label for="piso">Portal / Piso / Otros <span class="op">(opcional)</span></label><input type="text" id="piso" name="piso" autocomplete="address-line2" maxlength="60"></div>
+<div class="fila"><div class="campo"><label for="provincia">Provincia</label><select id="provincia" name="provincia" required><option value="">Elige una provincia</option><option>ALAVA</option><option>ALBACETE</option><option>ALICANTE</option><option>ALMERIA</option><option>ASTURIAS</option><option>AVILA</option><option>BADAJOZ</option><option>BARCELONA</option><option>BURGOS</option><option>CACERES</option><option>CADIZ</option><option>CANTABRIA</option><option>CASTELLON</option><option>CIUDAD REAL</option><option>CORDOBA</option><option>CUENCA</option><option>GIRONA</option><option>GRANADA</option><option>GUADALAJARA</option><option>GUIPUZCOA</option><option>HUELVA</option><option>HUESCA</option><option>JAEN</option><option>LA CORUNA</option><option>LA RIOJA</option><option>LEON</option><option>LLEIDA</option><option>LUGO</option><option>MADRID</option><option>MALAGA</option><option>MURCIA</option><option>NAVARRA</option><option>ORENSE</option><option>PALENCIA</option><option>PONTEVEDRA</option><option>SALAMANCA</option><option>SEGOVIA</option><option>SEVILLA</option><option>SORIA</option><option>TARRAGONA</option><option>TERUEL</option><option>TOLEDO</option><option>VALENCIA</option><option>VALLADOLID</option><option>VIZCAYA</option><option>ZAMORA</option><option>ZARAGOZA</option></select><div class="ayuda">Elige la provincia.</div></div>
+<div class="campo"><label for="ciudad">Ciudad</label><input type="text" id="ciudad" name="ciudad" autocomplete="address-level2" required maxlength="80"><div class="ayuda">Escribe la ciudad.</div></div></div>
+<div class="fila"><div class="campo"><label for="cp">Código postal</label><input type="text" id="cp" name="cp" autocomplete="postal-code" inputmode="numeric" required maxlength="5"><div class="ayuda">Código postal de 5 cifras.</div></div>
+<div class="campo"><label for="pais">País</label><input type="text" id="pais" value="España (Península)" disabled></div></div>
+<h2 class="sec">Facturación</h2>
+<label class="legal" style="margin:0 0 14px"><input type="checkbox" id="misma" checked><span>Misma dirección que la de recogida</span></label>
+<div id="fact" hidden>
+<div class="fila via"><div class="campo"><label for="ftipovia">Tipo de vía</label><select id="ftipovia" name="ftipovia"><option value="">Elige</option><option>CALLE</option><option>AVENIDA</option><option>PLAZA</option><option>PASEO</option><option>CAMINO</option><option>CARRETERA</option><option>RONDA</option><option>TRAVESIA</option><option>URBANIZACION</option><option>GLORIETA</option><option>PASAJE</option><option>GRAN VIA</option><option>BARRIO</option><option>POLIGONO</option><option>CUESTA</option><option>PARQUE</option><option>COLONIA</option><option>EDIFICIO</option><option>OTRA</option></select></div>
+<div class="campo"><label for="fcalle">Calle / Avenida</label><input type="text" id="fcalle" name="fcalle" maxlength="120"><div class="ayuda">Escribe la calle y el número.</div></div></div>
+<div class="campo"><label for="fpiso">Portal / Piso / Otros <span class="op">(opcional)</span></label><input type="text" id="fpiso" name="fpiso" maxlength="60"></div>
+<div class="fila"><div class="campo"><label for="fprovincia">Provincia</label><select id="fprovincia" name="fprovincia"><option value="">Elige una provincia</option><option>ALAVA</option><option>ALBACETE</option><option>ALICANTE</option><option>ALMERIA</option><option>ASTURIAS</option><option>AVILA</option><option>BADAJOZ</option><option>BARCELONA</option><option>BURGOS</option><option>CACERES</option><option>CADIZ</option><option>CANTABRIA</option><option>CASTELLON</option><option>CIUDAD REAL</option><option>CORDOBA</option><option>CUENCA</option><option>GIRONA</option><option>GRANADA</option><option>GUADALAJARA</option><option>GUIPUZCOA</option><option>HUELVA</option><option>HUESCA</option><option>JAEN</option><option>LA CORUNA</option><option>LA RIOJA</option><option>LEON</option><option>LLEIDA</option><option>LUGO</option><option>MADRID</option><option>MALAGA</option><option>MURCIA</option><option>NAVARRA</option><option>ORENSE</option><option>PALENCIA</option><option>PONTEVEDRA</option><option>SALAMANCA</option><option>SEGOVIA</option><option>SEVILLA</option><option>SORIA</option><option>TARRAGONA</option><option>TERUEL</option><option>TOLEDO</option><option>VALENCIA</option><option>VALLADOLID</option><option>VIZCAYA</option><option>ZAMORA</option><option>ZARAGOZA</option></select><div class="ayuda">Elige la provincia.</div></div>
+<div class="campo"><label for="fciudad">Ciudad</label><input type="text" id="fciudad" name="fciudad" maxlength="80"><div class="ayuda">Escribe la ciudad.</div></div></div>
+<div class="campo"><label for="fcp">Código postal</label><input type="text" id="fcp" name="fcp" inputmode="numeric" maxlength="5"><div class="ayuda">Código postal de 5 cifras.</div></div>
+</div>
+<h2 class="sec">Recogida</h2>
 <div class="campo"><label for="franja">Franja horaria</label><select id="franja" name="franja" required><option value="">Elige una franja</option><option>Mañana (9:00 - 14:00)</option><option>Tarde (15:00 - 19:00)</option></select><div class="ayuda">Elige una franja horaria.</div></div>
 <div class="campo"><label for="observaciones">Observaciones <span class="op">(opcional)</span></label><textarea id="observaciones" name="observaciones" maxlength="200" placeholder="Portero, horario, equipo a recoger…"></textarea></div>
 <input class="oculto" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -42,11 +63,17 @@
 var f=document.getElementById('f'),msg=document.getElementById('msg'),legal=document.getElementById('legal'),acepto=document.getElementById('acepto');
 fetch('/api/redsys/pagar').then(function(r){return r.json()}).then(function(j){if(j&&j.precio!=null)document.getElementById('precio').textContent=Number(j.precio).toFixed(2).replace('.',',')}).catch(function(){document.getElementById('precio').textContent='30,00'});
 var EMAIL=/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+var misma=document.getElementById('misma'),fact=document.getElementById('fact');
+misma.addEventListener('change',function(){fact.hidden=misma.checked});
+function reglas(){
+  var r=[['nombre',function(v){return v.trim().length>=2}],['apellidos',function(v){return v.trim().length>=2}],['telefono',function(v){return v.replace(/\D/g,'').length>=9}],['email',function(v){return EMAIL.test(v.trim())}],['tipovia',function(v){return !!v}],['calle',function(v){return v.trim().length>=3}],['provincia',function(v){return !!v}],['ciudad',function(v){return v.trim().length>=2}],['cp',function(v){return /^\d{5}$/.test(v.trim())}],['franja',function(v){return !!v}],['documento',function(v){return !v.trim()||/^[A-Za-z0-9]{6,12}$/.test(v.trim())}]];
+  if(!misma.checked)r=r.concat([['fcalle',function(v){return v.trim().length>=3}],['fprovincia',function(v){return !!v}],['fciudad',function(v){return v.trim().length>=2}],['fcp',function(v){return /^\d{5}$/.test(v.trim())}]]);
+  return r;
+}
 function validar(){
   var ok=true;
-  [['nombre',function(v){return v.trim().split(/\s+/).length>=2||v.trim().length>=3}],['telefono',function(v){return v.replace(/\D/g,'').length>=9}],['email',function(v){return EMAIL.test(v.trim())}],['direccion',function(v){return v.trim().length>=8}],['franja',function(v){return !!v}]].forEach(function(r){
-    var el=f.elements[r[0]],c=el.closest('.campo'),bien=r[1](el.value);c.classList.toggle('err',!bien);if(!bien)ok=false;
-  });
+  f.querySelectorAll('.campo.err').forEach(function(c){c.classList.remove('err')});
+  reglas().forEach(function(r){var el=f.elements[r[0]],c=el.closest('.campo'),bien=r[1](el.value);c.classList.toggle('err',!bien);if(!bien)ok=false});
   if(!acepto.checked){legal.classList.add('error');ok=false}else legal.classList.remove('error');
   return ok;
 }
@@ -56,7 +83,7 @@ function pagar(metodo,btn){
   msg.textContent='';
   if(!validar()){msg.textContent='Revisa los campos marcados.';var p=f.querySelector('.campo.err input,.campo.err select');if(p)p.focus();return}
   var btns=f.querySelectorAll('.btn');btns.forEach(function(b){b.disabled=true});btn.classList.add('cargando');
-  var d={metodo:metodo,legal:'si'};['nombre','telefono','email','direccion','franja','observaciones','website'].forEach(function(k){d[k]=f.elements[k].value});
+  var d={metodo:metodo,legal:'si',misma:misma.checked?'si':'no'};['nombre','apellidos','telefono','email','doctipo','documento','tipovia','calle','piso','provincia','ciudad','cp','franja','observaciones','website','ftipovia','fcalle','fpiso','fprovincia','fciudad','fcp'].forEach(function(k){d[k]=f.elements[k].value});
   var ctl=new AbortController(),t=setTimeout(function(){ctl.abort()},20000);
   fetch('/api/redsys/pagar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),signal:ctl.signal})
   .then(function(r){return r.json().catch(function(){return null})}).then(function(j){
