@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recogida a domicilio de tu equipo | Kelatos Informática Madrid</title>
+<meta name="description" content="Pide la recogida a domicilio de tu ordenador en Madrid. Pago seguro con tarjeta o Bizum.">
+<link rel="canonical" href="https://kelatos.com/recogida"><meta name="robots" content="index,follow">
+<link rel="icon" href="/assets/favicon-32.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#111;background:#f5f7fb;line-height:1.5}
+header{background:#fff;border-bottom:1px solid #e3e7ee;padding:14px 20px}header a{display:inline-flex;align-items:center;gap:10px;color:#111;text-decoration:none;font-weight:700}header img{height:34px;width:auto}
+main{max-width:980px;margin:28px auto;padding:0 18px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #e3e7ee;border-radius:16px;overflow:hidden}
+.card img.foto{width:100%;height:230px;object-fit:cover;display:block}
+.card .cuerpo{padding:22px}h1{font-size:1.6rem;margin:0 0 8px}.precio{font-size:2rem;font-weight:800;color:#1c63c7;margin:10px 0}
+.card ul{padding-left:18px;color:#444}.pequeno{font-size:.86rem;color:#667}
+form{padding:22px}label.c{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;padding:11px 12px;border:1px solid #cfd6e2;border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:70px;resize:vertical}
+.legal{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;margin:16px 0}.legal input{margin-top:4px}.legal.error{color:#c0392b}
+.botones{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{padding:13px;border:0;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;color:#fff}
+#b-tarjeta{background:#2f80ed}#b-bizum{background:#00a9c0}button:disabled{opacity:.6;cursor:wait}
+#msg{margin-top:12px;color:#c0392b;font-size:.9rem;min-height:1.2em}
+.oculto{position:absolute;left:-9999px}
+footer{max-width:980px;margin:10px auto 40px;padding:0 18px;font-size:.82rem;color:#667}footer a{color:#1c63c7}
+</style></head><body>
+<header><a href="/"><img src="/assets/kelatos-logo.webp" alt="Kelatos Informática">Kelatos Informática</a></header>
+<main>
+<section class="card">
+<img class="foto" src="/assets/og-image.jpg" alt="Servicio técnico de ordenadores Kelatos Informática en Madrid">
+<div class="cuerpo">
+<h1>Recogida a domicilio</h1>
+<div class="precio"><span id="precio">…</span> €</div>
+<p>Un mensajero recoge tu ordenador en la dirección que indiques y lo lleva a nuestro taller en Madrid. Después de revisarlo te damos un presupuesto sin compromiso.</p>
+<ul><li>Recogida en la franja horaria que elijas</li><li>Equipo transportado con protección</li><li>Diagnóstico y presupuesto antes de reparar</li></ul>
+<p class="pequeno">Pago seguro con tarjeta o Bizum a través de CaixaBank (Redsys). Kelatos no guarda los datos de tu tarjeta.</p>
+</div></section>
+<section class="card"><form id="f" novalidate>
+<label class="c" for="nombre">Nombre y apellidos</label><input type="text" id="nombre" name="nombre" autocomplete="name" required maxlength="120">
+<label class="c" for="telefono">Teléfono</label><input type="tel" id="telefono" name="telefono" autocomplete="tel" required maxlength="30">
+<label class="c" for="email">Correo electrónico</label><input type="email" id="email" name="email" autocomplete="email" required maxlength="160">
+<label class="c" for="direccion">Dirección de recogida (calle, número, piso, código postal)</label><input type="text" id="direccion" name="direccion" autocomplete="street-address" required maxlength="220">
+<label class="c" for="franja">Franja horaria</label>
+<select id="franja" name="franja" required><option value="">Elige una franja</option><option>Mañana (9:00 - 14:00)</option><option>Tarde (15:00 - 19:00)</option></select>
+<label class="c" for="observaciones">Observaciones (opcional)</label><textarea id="observaciones" name="observaciones" maxlength="200"></textarea>
+<input class="oculto" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="legal" id="legal"><input type="checkbox" id="acepto">He leído y acepto la <a href="/privacy-policy/" target="_blank" rel="noopener">Política de Privacidad</a> y las <a href="/condiciones-compra-devoluciones/" target="_blank" rel="noopener">Condiciones de Venta, Cancelación y Devoluciones</a>.</label>
+<div class="botones"><button type="button" id="b-tarjeta">Pagar con tarjeta</button><button type="button" id="b-bizum">Pagar con Bizum</button></div>
+<div id="msg" role="alert"></div>
+</form></section>
+</main>
+<footer>Kelatos Informática · Madrid · <a href="tel:+34918294660">918 29 46 60</a> · <a href="/">Volver a la web</a></footer>
+<script>
+(function(){
+fetch('/api/redsys/pagar').then(function(r){return r.json()}).then(function(j){if(j&&j.precio!=null)document.getElementById('precio').textContent=Number(j.precio).toFixed(2).replace('.',',')}).catch(function(){});
+var f=document.getElementById('f'),msg=document.getElementById('msg'),legal=document.getElementById('legal'),acepto=document.getElementById('acepto');
+function pagar(metodo){
+  msg.textContent='';
+  if(!f.reportValidity())return;
+  if(!acepto.checked){legal.classList.add('error');msg.textContent='Debes aceptar la política de privacidad y las condiciones.';return}
+  legal.classList.remove('error');
+  var btns=document.querySelectorAll('button');btns.forEach(function(b){b.disabled=true});
+  var d={metodo:metodo,legal:'si'};['nombre','telefono','email','direccion','franja','observaciones','website'].forEach(function(k){d[k]=f.elements[k].value});
+  fetch('/api/redsys/pagar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+  .then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.ok||!j.url)throw new Error((j&&j.error)||'No se pudo iniciar el pago');
+    var form=document.createElement('form');form.method='POST';form.action=j.url;
+    [['Ds_SignatureVersion',j.Ds_SignatureVersion],['Ds_MerchantParameters',j.Ds_MerchantParameters],['Ds_Signature',j.Ds_Signature]].forEach(function(p){var i=document.createElement('input');i.type='hidden';i.name=p[0];i.value=p[1];form.appendChild(i)});
+    document.body.appendChild(form);form.submit();
+  }).catch(function(e){msg.textContent=e.message;btns.forEach(function(b){b.disabled=false})});
+}
+document.getElementById('b-tarjeta').addEventListener('click',function(){pagar('tarjeta')});
+document.getElementById('b-bizum').addEventListener('click',function(){pagar('bizum')});
+})();
+</script></body></html>
