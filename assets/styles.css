@@ -464,3 +464,6 @@ ol.ticks{list-style:none;padding:0;margin:24px 0 0}
 .pickup-legal a{color:#fff;text-decoration:underline}
 .pickup-legal.legal-error{color:#ffb4b0}
 .pickup-legal.legal-error a{color:#ffb4b0}
+
+/* Pills del hero: texto a la izquierda */
+.hero .cta{justify-content:flex-start;text-align:left;padding-left:24px;padding-right:24px}
