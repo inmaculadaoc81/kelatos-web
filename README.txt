@@ -17,6 +17,8 @@ BLOG (/blog):
   https://db.affirmatechnology.com/kelatos-api/publico/blog?org=kelatos_informatica (solo lectura, sin claves).
 - api/blog.js + lib/blog.js generan /blog y /blog/<slug> en el servidor; copian de index.html la cabecera, el pie, WhatsApp y cookies.
 - api/sitemap.js genera /sitemap.xml (home, privacidad y, si hay artículos, el blog y cada artículo). El sitemap.xml estático se retiró.
-- Mientras no haya artículos, /blog sale con noindex y fuera del sitemap. En index.html NO hay enlace Blog todavía: añadirlo al menú
-  (cabecera y menú móvil) y al pie cuando se publique el primer artículo.
-- Estilos en assets/blog.css.
+- Mientras no haya artículos, /blog sale con noindex y fuera del sitemap. El menú y el pie de index.html ya enlazan a /blog.
+- Estilos en assets/formal.css (comunes) y assets/blog.css.
+
+PORTADA (31-12-2026):
+- index.html y certificaciones.html usan assets/formal.css y assets/formal.js. La portada anterior está en home-anterior.html (noindex, assets/styles.css).

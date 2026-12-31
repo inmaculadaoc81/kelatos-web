@@ -1,4 +1,4 @@
-/* Propuesta formal: compartido por formal-home y formal-certificaciones */
+/* Compartido por index, certificaciones y el blog */
 :root{--tinta:#0d1436;--noche:#121d47;--marca:#202b86;--lima:#8df04f;--verde:#2f7d0a;--gris:#4f5672;--linea:#e1e5ef;--suave:#f4f6fb;--sombra:0 10px 34px rgba(18,29,71,.09);--gut:max(20px,calc((100vw - 1220px)/2));--cab:78px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--cab)}
@@ -18,7 +18,7 @@ svg.wa{width:21px;height:21px;fill:currentColor;flex:none}svg.fl{width:20px;heig
 .cabecera{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--linea);padding:0 var(--gut)}
 .nav{height:var(--cab);display:flex;align-items:center;gap:28px}
 .logo{margin-right:auto}.logo img{width:auto;height:48px}
-.nav nav{display:flex;gap:30px;font-size:15px;font-weight:700}.nav nav a{text-decoration:none;padding:10px 0;border-bottom:3px solid transparent}.nav nav a:hover,.nav nav a.on{border-color:var(--lima)}
+.nav nav{display:flex;gap:26px;font-size:15px;font-weight:700}.nav nav a{text-decoration:none;padding:10px 0;border-bottom:3px solid transparent}.nav nav a:hover,.nav nav a.on{border-color:var(--lima)}
 .nav .btn{min-height:46px;padding:8px 22px;font-size:15px}
 #menuBtn{display:none;background:var(--noche);color:#fff}
 #menu{display:grid;padding-bottom:16px}#menu[hidden]{display:none}#menu a{padding:13px 0;border-top:1px solid var(--linea);text-decoration:none;font-weight:700}
@@ -105,7 +105,12 @@ form .priv{display:flex;gap:10px;font-weight:400}.priv input{width:22px;height:2
 @media(max-width:620px){.sectores{margin-top:32px}.soportes{gap:26px 0}.soportes li:nth-child(n){padding:0 0 0 14px}.soportes li:nth-child(odd){padding:0 12px 0 0}.soportes h3,.filas h3{font-size:clamp(14px,4.1vw,16.5px)}.soportes p,.filas p{font-size:14.5px;line-height:1.45}
 .filas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0;background:none;border:0;box-shadow:none}.filas li{display:block;padding:18px 14px;background:#fff;border-radius:16px}.filas li:nth-child(n){border:1px solid var(--linea)}.filas h3{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.sectores .rec{animation:none}.ln .v{display:none}}
-@media(max-width:1280px) and (min-width:1101px){.nav{gap:20px}.nav nav{gap:19px;font-size:14px}.nav .btn{padding:8px 16px;font-size:14px}.datos .aten span{font-size:15px;padding-inline:10px}}
+@media(max-width:1280px) and (min-width:1101px){.nav{gap:18px}.nav nav{gap:16px;font-size:13.5px}.nav .btn{padding:8px 16px;font-size:14px}.datos .aten span{font-size:15px;padding-inline:10px}}
 @media(max-width:1100px){.datos li:nth-child(n){margin:0;padding:16px 20px}}
 @media(max-width:860px){.citacab{grid-template-columns:minmax(0,1fr)}.agenda iframe{height:960px}}
 @media(max-width:620px){.datos{padding:10px}.datos li:nth-child(n){padding:17px 10px}.cita{padding-inline:12px}.citacab,.cita .nota{padding-inline:8px}.agenda{border-radius:16px}.agenda iframe{height:820px}}
+/* Chat (n8n), encima del botón de WhatsApp */
+.flota{z-index:10020}#n8n-chat .chat-window-toggle{position:fixed!important;right:22px!important;bottom:94px!important;width:60px!important;height:60px!important;min-width:0!important;border-radius:50%!important;z-index:10060!important;background:var(--noche)!important;color:#fff!important;border:3px solid #fff!important;box-shadow:0 10px 28px rgba(9,15,46,.32)!important;transform:none!important}#n8n-chat .chat-window-toggle:hover{background:var(--marca)!important}
+#n8n-chat .chat-window{position:fixed!important;right:22px!important;bottom:166px!important;z-index:10100!important;max-height:calc(100vh - 186px)!important;transform:none!important}.chat-window-wrapper.n8n-chat{pointer-events:none!important}.chat-window-wrapper.n8n-chat>*{pointer-events:auto!important}
+.cookie-banner.cookie-banner{background:var(--noche);font-family:inherit}.cookie-actions .cookie-btn{border-radius:99px;background:var(--lima);color:#0b1a08!important}.cookie-actions .cookie-btn:hover{background:#aaff74}.cookie-actions .cookie-link{background:none;color:#fff!important;text-decoration:underline}.cookie-actions .cookie-link:hover{background:none}
+@media(max-width:620px){#n8n-chat .chat-window-toggle{right:14px!important;bottom:76px!important;width:52px!important;height:52px!important}#n8n-chat .chat-window{left:12px!important;right:12px!important;bottom:140px!important;width:auto!important;max-width:none!important;height:min(540px,calc(100vh - 160px))!important;max-height:calc(100vh - 160px)!important}}

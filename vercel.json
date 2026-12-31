@@ -1,6 +1,18 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/formal-home",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/formal-certificaciones",
+      "destination": "/certificaciones",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/privacy-policy/",
